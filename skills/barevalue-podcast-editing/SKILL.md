@@ -13,6 +13,8 @@ The free plan edits one order at a time, and 120 minutes in any 5 hours. Order e
 
 Connect to the hosted MCP server at `https://barevalue.com/mcp` (streamable HTTP, no key needed to connect). Every tool below also exists as a REST call under `https://barevalue.com/api/v1`; the reference is at `https://barevalue.com/docs/api-v1.md`.
 
+There is a second address, `https://barevalue.com/mcp/connect`, where the user signs in to their own Barevalue account in a browser first. You can tell which one you are on from the tool list. If it has no `barevalue_register`, you are signed in already: skip step 1 below, do not ask for an email address and pass no `api_key`.
+
 ## What you need from the user
 
 1. **Their email address.** The account is theirs. They get one email asking them to confirm it.
@@ -84,7 +86,7 @@ Never loop on a failing order. Each attempt counts, and several failures in a ro
 
 - Video, or more than one file per order.
 - Human editing. That is ordered at barevalue.com.
-- Generating new speech or changing what was said.
+- Generating audio. No music, sound effect or speech is made by a model for an order placed here, and what was said is not changed. Music comes from the podcast's own files or from our library.
 
 ## Telling the user
 

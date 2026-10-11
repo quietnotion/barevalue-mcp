@@ -4,10 +4,10 @@
     "title": "Barevalue",
     "description": "AI podcast editing. Sign up in one call, send audio by link or from disk, get an edited episode.",
     "repository": {
-        "url": "https://github.com/quietnotion/barevalue-mcp",
+        "url": "https://github.com/barevalue-ai/barevalue-mcp",
         "source": "github"
     },
-    "version": "1.4.2",
+    "version": "1.4.3",
     "remotes": [
         {
             "type": "streamable-http",
@@ -18,7 +18,7 @@
         {
             "registryType": "npm",
             "identifier": "barevalue-mcp",
-            "version": "1.4.2",
+            "version": "1.4.3",
             "transport": {
                 "type": "stdio"
             },

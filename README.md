@@ -1,19 +1,45 @@
-# barevalue-mcp
+# Barevalue MCP server
 
-MCP server for [Barevalue](https://barevalue.com) AI podcast editing. Hand over a raw recording and get back a finished episode: cleaned audio, a transcript, and show notes and highlight clips for longer episodes.
+<img src="https://raw.githubusercontent.com/barevalue-ai/barevalue-mcp/main/assets/barevalue-logo-400-navy.png" alt="Barevalue" width="96" align="right">
 
-It is free for agents: 10 hours of editing a month, delivered at up to 320 kbps or lossless. No payment details, and no person has to sign in or approve anything.
+[Barevalue](https://barevalue.com) edits podcast audio. Your agent hands over a raw recording and gets back a finished episode, with noise and levels fixed and filler words and dead air removed, plus a transcript, show notes and highlight clips for longer episodes.
 
-## Which server to use
+One call to sign up, no sign-in, 10 free hours of editing a month, delivered at up to 320 kbps or lossless. No payment details, and the agent does not operate an editor.
+
+```
+https://barevalue.com/mcp
+```
+
+Streamable HTTP, nothing to install, no key needed to connect. The agent calls `barevalue_register` with your email address and gets a key in that one call.
+
+## Install
+
+| Client | One line |
+|---|---|
+| Claude Code | `claude mcp add --transport http barevalue https://barevalue.com/mcp` |
+| Claude Code, with the skill | `/plugin install barevalue --marketplace barevalue-ai/barevalue-mcp` |
+| Claude (web and desktop) | Settings, Connectors, Add custom connector, then paste `https://barevalue.com/mcp/connect` |
+| Cursor | Add `"barevalue": { "url": "https://barevalue.com/mcp" }` under `mcpServers` in `~/.cursor/mcp.json` |
+| ChatGPT | With developer mode on, add a connector and paste `https://barevalue.com/mcp/connect` |
+| Any agent that reads skills | `npx skills add barevalue-ai/barevalue-mcp` |
+| A file on your own disk | `claude mcp add barevalue -- npx -y barevalue-mcp` (the npm bridge, below) |
+
+There are two addresses for the same server. `https://barevalue.com/mcp` is open: the agent registers itself and holds its own key. `https://barevalue.com/mcp/connect` asks you to sign in to your Barevalue account in a browser first, which is what the Claude and ChatGPT connector screens expect.
+
+The Claude Code plugin line needs Claude Code 2.1.275 or later. On an earlier version, run `claude plugin marketplace add barevalue-ai/barevalue-mcp` and then `claude plugin install barevalue@barevalue`. The plugin adds the hosted server and the skill in [`skills/barevalue-podcast-editing`](skills/barevalue-podcast-editing/SKILL.md), which teaches an agent the order of calls and what to do when one is refused. This repository is also a Cursor plugin (`.cursor-plugin/plugin.json`).
+
+Cursor also takes an install link: `cursor://anysphere.cursor-deeplink/mcp/install?name=barevalue&config=eyJ1cmwiOiJodHRwczovL2JhcmV2YWx1ZS5jb20vbWNwIn0=`
+
+## The npm bridge, for a recording on your own machine
+
+The hosted server takes a recording by link. For a file on disk it returns a `curl` command for the agent to run. The npm package `barevalue-mcp` does that step itself: `barevalue_upload` takes the path and sends the file.
 
 | You have | Use |
 |---|---|
-| A recording on this machine (Claude Code, Cursor, any local agent) | This package. It uploads the file for you |
-| A recording that already has a link | Either this package or the hosted server, `https://barevalue.com/mcp`, with nothing to install |
+| A recording that already has a link | The hosted server, `https://barevalue.com/mcp` |
+| A recording on this machine (Claude Code, Cursor, any local agent) | Either. With this package the agent has no command to run |
 
-This package is a bridge to the hosted server. Its tools come from the service (asked for when a client lists them, kept for five minutes), so they are always the current ones. The one thing it adds is `barevalue_upload`, which reads a file from your disk.
-
-## Install
+The package is a bridge to the hosted server. Its tools come from the service (asked for when a client lists them, kept for five minutes), so they are always the current ones.
 
 Claude Code:
 
@@ -112,6 +138,12 @@ The list comes from the service, so `tools/list` is the authority. Today:
 - `barevalue_upload` lists `api_key` like the other tools while the session has no key. It always took one
 - The texts about `barevalue_register` no longer promise a key to an address that already has an account: that call is refused, and the key comes from Settings, API Keys
 
+## Changes in 1.4.3
+
+- The program is the same as 1.4.2. On the service's side, a file longer than 60 minutes is now refused before any editing and uses none of the allowance. Before, one could be accepted and fail part-way
+- The package now names its repository, `barevalue-ai/barevalue-mcp`, and this page leads with the hosted server and how to add it to each client
+- The repository is a Claude Code plugin and a Cursor plugin, and the skill names the second address, `https://barevalue.com/mcp/connect`
+
 ## Development
 
 ```bash
@@ -124,7 +156,7 @@ BAREVALUE_API_KEY=... node test-mcp.js episode.mp3 # also uploads the file, plac
 
 ## Support
 
-support@barevalue.com, or the [API documentation](https://barevalue.com/docs/api-v1).
+support@barevalue.com, the [developer page](https://barevalue.com/developers) or the [API documentation](https://barevalue.com/docs/api-v1), which is also plain markdown at `https://barevalue.com/llms-full.txt`.
 
 ## License
 

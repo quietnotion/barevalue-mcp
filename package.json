@@ -1,6 +1,6 @@
 {
     "name": "barevalue-mcp",
-    "version": "1.4.2",
+    "version": "1.4.3",
     "description": "MCP server for Barevalue AI podcast editing: upload a local recording or pass a link, get back an edited episode with transcript and show notes. Free for agents.",
     "mcpName": "io.github.quietnotion/barevalue",
     "main": "dist/index.js",
@@ -26,6 +26,10 @@
     "author": "Barevalue",
     "license": "MIT",
     "homepage": "https://barevalue.com/docs/api-v1#mcp-integration",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/barevalue-ai/barevalue-mcp.git"
+    },
     "engines": {
         "node": ">=18.0.0"
     },

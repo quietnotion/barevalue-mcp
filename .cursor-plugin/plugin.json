@@ -1,0 +1,20 @@
+{
+    "name": "barevalue",
+    "displayName": "Barevalue",
+    "description": "Podcast editing for agents. Hand over a raw recording and get back a finished episode with a transcript, show notes and highlight clips. One call to sign up, 10 free hours a month.",
+    "author": {
+        "name": "Barevalue",
+        "email": "support@barevalue.com"
+    },
+    "homepage": "https://barevalue.com/developers",
+    "repository": "https://github.com/barevalue-ai/barevalue-mcp",
+    "license": "MIT",
+    "keywords": [
+        "podcast",
+        "audio-editing",
+        "transcript",
+        "show-notes",
+        "mcp"
+    ],
+    "logo": "assets/barevalue-logo-400-navy.png"
+}

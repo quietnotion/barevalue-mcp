@@ -1,0 +1,22 @@
+{
+    "name": "barevalue",
+    "description": "Barevalue podcast editing for Claude Code: the hosted MCP server and the skill that teaches the order of calls.",
+    "owner": {
+        "name": "Barevalue",
+        "email": "support@barevalue.com",
+        "url": "https://barevalue.com"
+    },
+    "plugins": [
+        {
+            "name": "barevalue",
+            "source": "./",
+            "description": "Podcast editing for agents. Hand over a raw recording and get back a finished episode with a transcript, show notes and highlight clips. One call to sign up, 10 free hours a month.",
+            "category": "productivity",
+            "tags": [
+                "podcast",
+                "audio",
+                "mcp"
+            ]
+        }
+    ]
+}
